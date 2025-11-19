@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmerGate to PharmaCore L12to15</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0f172a, #1e293b, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--dark-light);
+            color: var(--text-main);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Study Hub (Smart Mapping) */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            height: 70vh;
+        }
+
+        .topic-list {
+            background: var(--dark-light);
+            padding: 20px;
+            border-radius: 16px;
+            overflow-y: auto;
+        }
+
+        .topic-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .topic-item:hover, .topic-item.active {
+            background: rgba(37, 99, 235, 0.2);
+            border-left-color: var(--primary);
+        }
+
+        .content-viewer {
+            background: var(--dark-light);
+            padding: 30px;
+            border-radius: 16px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        .citation {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+
+        /* Quiz System */
+        .quiz-setup, .quiz-results {
+            background: var(--dark-light);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-active {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .timer-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            height: 100%;
+            background: var(--secondary);
+            width: 100%;
+            transition: width 1s linear, background 0.3s;
+        }
+
+        .question-card {
+            background: var(--dark-light);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            text-align: left;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .option-btn.correct {
+            border-color: var(--secondary);
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Flashcards */
+        .flashcard-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 40px auto;
+            cursor: pointer;
+        }
+
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 20px;
+            background: var(--dark-light);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #1e293b, #2e3d55);
+            transform: rotateY(180deg);
+        }
+
+        .card-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Utility Controls */
+        .slider-container {
+            margin: 20px 0;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--text-muted);
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .hub-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            .topic-list {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+    <header>
+        <h1>AmerGate to PharmaCore L12to15</h1>
+        <p style="color: var(--text-muted);">Pain Management & Infectious Diseases Comprehensive Hub</p>
+        <div class="sound-toggle" id="soundToggle">🔊</div>
+    </header>
+
+    <nav class="nav-bar">
+        <button class="nav-btn active" onclick="showSection('dashboard')">📊 Dashboard</button>
+        <button class="nav-btn" onclick="showSection('hub')">📚 Study Hub</button>
+        <button class="nav-btn" onclick="showSection('quiz')">🧠 Quiz</button>
+        <button class="nav-btn" onclick="showSection('flashcards')">🃏 Flashcards</button>
+    </nav>
+
+    <div id="dashboard" class="section active">
+        <div class="quiz-setup" style="max-width: 800px;">
+            <h2>Your Progress</h2>
+            <div style="display: flex; justify-content: space-around; margin-top: 30px; flex-wrap: wrap; gap: 20px;">
+                <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px; min-width: 200px;">
+                    <h3 id="total-score-display">0</h3>
+                    <p>Total Quiz Points</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px; min-width: 200px;">
+                    <h3 id="cards-mastered-display">0</h3>
+                    <p>Cards Mastered</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px; min-width: 200px;">
+                    <h3 id="topics-read-display">0%</h3>
+                    <p>Content Coverage</p>
+                </div>
+            </div>
+            <div style="margin-top: 40px; text-align: left;">
+                <h3>Recent Activity</h3>
+                <ul id="activity-log" style="list-style: none; color: var(--text-muted); margin-top: 10px;">
+                    <li>No recent activity.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="hub" class="section">
+        <div class="hub-grid">
+            <div class="topic-list" id="topicList">
+                </div>
+            <div class="content-viewer" id="contentDisplay">
+                <h2>Select a topic to begin studying</h2>
+                <p>Use the menu on the left to navigate through lecture summaries.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz" class="section">
+        <div id="quiz-setup" class="quiz-setup">
+            <h2>Quiz Configuration</h2>
+            <p>Test your knowledge on Pain Management and Anti-infectives.</p>
+            
+            <div class="slider-container">
+                <label>Number of Questions: <span id="q-count-val">10</span></label>
+                <input type="range" id="q-count" min="5" max="40" value="10" oninput="document.getElementById('q-count-val').innerText = this.value">
+            </div>
+
+            <button class="action-btn" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div id="quiz-active" class="quiz-active" style="display: none;">
+            <div class="quiz-header">
+                <span id="q-progress">Question 1/10</span>
+                <span>Score: <span id="current-score">0</span></span>
+            </div>
+            <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+            
+            <div class="question-card">
+                <h3 id="question-text" style="margin-bottom: 20px;">Question text goes here...</h3>
+                <div class="options-grid" id="options-container">
+                    </div>
+            </div>
+            <button class="action-btn" id="next-btn" style="display: none;" onclick="nextQuestion()">Next Question</button>
+        </div>
+
+        <div id="quiz-results" class="quiz-results" style="display: none;">
+            <h2>Quiz Completed! 🎉</h2>
+            <h1 id="final-score" style="font-size: 3rem; margin: 20px 0; color: var(--secondary);">85%</h1>
+            <p id="score-feedback">Great job!</p>
+            <div style="margin-top: 30px;">
+                <button class="action-btn" onclick="showSection('quiz'); document.getElementById('quiz-results').style.display='none'; document.getElementById('quiz-setup').style.display='block';">Take Another</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="flashcards" class="section">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2>Knowledge Retention Cards</h2>
+            <p id="card-counter">Card 1 of 40</p>
+        </div>
+
+        <div class="flashcard-container" onclick="flipCard()">
+            <div class="flashcard" id="active-card">
+                <div class="card-face card-front">
+                    <h3 id="card-front-text">Front Text</h3>
+                    <p style="margin-top: 20px; font-size: 0.8rem; color: var(--text-muted);">(Click to flip)</p>
+                </div>
+                <div class="card-face card-back">
+                    <h3 id="card-back-text">Back Text</h3>
+                    <p id="card-citation" class="citation" style="margin-top: 20px; display: inline-block;">[Source]</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-controls">
+            <button class="action-btn secondary" onclick="prevCard()">Previous</button>
+            <button class="action-btn" onclick="markMastered()">Mark Learned</button>
+            <button class="action-btn secondary" onclick="nextCard()">Next</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* -------------------------------------------------------------------------- */
+/* DATA STORE                                 */
+/* -------------------------------------------------------------------------- */
+
+const topics = [
+    {
+        id: 'pain_intro',
+        title: 'Principles of Pain',
+        content: `
+            <h3>Pain Definition & Types</h3>
+            <ul>
+                <li><strong>Definition:</strong> Unpleasant sensory and emotional experience associated with actual or potential tissue damage .</li>
+                <li><strong>Acute Pain:</strong> Sudden onset, short duration (< 6 weeks). Associated with anxiety and sympathetic hyperactivity (tachycardia, dilated pupils) .</li>
+                <li><strong>Chronic Pain:</strong> Persists > 3 months (or > 6 weeks per some slides). No sympathetic hyperactivity. Associated with vegetative signs (fatigue, loss of libido) and depression .</li>
+                <li><strong>Nociceptive Pain:</strong> From tissue injury (burn, cut) .</li>
+                <li><strong>Neuropathic Pain:</strong> From nerve damage (diabetic neuropathy, sciatica) .</li>
+                <li><strong>Psychogenic Pain:</strong> Related to psychological factors .</li>
+            </ul>
+            <h3>Pain Pathway</h3>
+            <ol>
+                <li><strong>Transduction:</strong> Activation of nociceptors . (Target of NSAIDs, Local anesthetics).</li>
+                <li><strong>Transmission:</strong> To dorsal horn of spinal cord . (Target of Local anesthetics, Opioids).</li>
+                <li><strong>Modulation:</strong> Opioid peptide release inhibits dorsal horn neurons .</li>
+                <li><strong>Perception:</strong> Brain processing . (Target of General anesthetics, Opioids).</li>
+            </ol>
+        `
+    },
+    {
+        id: 'analgesics',
+        title: 'Analgesics & Management',
+        content: `
+            <h3>WHO Analgesic Ladder</h3>
+            <ul>
+                <li><strong>Step 1:</strong> Non-opioids (Paracetamol, NSAIDs) ± adjuvants .</li>
+                <li><strong>Step 2:</strong> Weak opioids (Codeine, Tramadol) ± adjuvants .</li>
+                <li><strong>Step 3:</strong> Strong opioids (Morphine, Fentanyl) ± adjuvants .</li>
+            </ul>
+            <h3>Non-Opioid Analgesics</h3>
+            <h4>NSAIDs (Aspirin, Ibuprofen, Diclofenac)</h4>
+            <ul>
+                <li><strong>MOA:</strong> Inhibition of COX enzymes → Reduced Prostaglandins (PGs) .</li>
+                <li><strong>Aspirin (ASA):</strong> Irreversible non-selective COX inhibitor. Low dose (81mg) for antiplatelet. Side effects: GI ulcers, Salicylism (tinnitus), Reye syndrome (children), Bronchoconstriction .</li>
+                <li><strong>Coxibs (Celecoxib):</strong> Selective COX-2 inhibitors. Less GI side effects but caution in cardiac disease .</li>
+            </ul>
+            <h4>Paracetamol (Acetaminophen)</h4>
+            <ul>
+                <li><strong>MOA:</strong> Inhibits brain COX (Central action). Lacks peripheral anti-inflammatory effect .</li>
+                <li><strong>Safety:</strong> Safe in asthmatics (no bronchospasm).</li>
+                <li><strong>Toxicity:</strong> Hepatotoxicity in overdose. Antidote: <strong>N-acetylcysteine</strong> .</li>
+            </ul>
+        `
+    },
+    {
+        id: 'bacteria_basics',
+        title: 'Bacterial Infections',
+        content: `
+            <h3>Bacteria Structure</h3>
+            <ul>
+                <li><strong>Gram Positive:</strong> Thick peptidoglycan layer. Stains Blue/Purple .</li>
+                <li><strong>Gram Negative:</strong> Thin peptidoglycan, outer lipopolysaccharide layer. Stains Pink/Red .</li>
+            </ul>
+            <h3>Antimicrobial Classifications</h3>
+            <ul>
+                <li><strong>Bacteriostatic:</strong> Inhibits growth (host immune system kills) .</li>
+                <li><strong>Bactericidal:</strong> Directly kills bacteria .</li>
+            </ul>
+            <h3>Resistance Mechanisms</h3>
+            <ul>
+                <li>Enzymatic inactivation (e.g., Beta-lactamases) .</li>
+                <li>Altered receptors/targets .</li>
+                <li>Altered metabolic pathways .</li>
+                <li>Efflux pumps .</li>
+            </ul>
+        `
+    },
+    {
+        id: 'antibiotics',
+        title: 'Antibiotic Classes',
+        content: `
+            <h3>1. Cell Wall Synthesis Inhibitors (Bactericidal)</h3>
+            <ul>
+                <li><strong>Beta-Lactams:</strong> Penicillins, Cephalosporins, Carbapenems (Imipenem). Bind to PBPs to inhibit cross-linking .</li>
+                <li><strong>Glycopeptides:</strong> Vancomycin.</li>
+                <li><em>Note:</em> Penicillinase can break the lactam ring. Use with Beta-lactamase inhibitors (Clavulanic acid) .</li>
+            </ul>
+            <h3>2. Protein Synthesis Inhibitors</h3>
+            <ul>
+                <li><strong>30S Subunit:</strong> Aminoglycosides (Bactericidal, causes misreading), Tetracyclines (Block tRNA) .</li>
+                <li><strong>50S Subunit:</strong> Chloramphenicol (Inhibits peptidyltransferase), Macrolides, Clindamycin (Inhibit translocation) .</li>
+            </ul>
+            <h3>3. Nucleic Acid Inhibitors</h3>
+            <ul>
+                <li><strong>Quinolones (e.g., Ciprofloxacin):</strong> Inhibit DNA Gyrase (Topoisomerase II) and IV .</li>
+                <li><strong>Rifampin:</strong> Inhibits DNA-dependent RNA polymerase .</li>
+            </ul>
+            <h3>4. Folic Acid Inhibitors (Antifolates)</h3>
+            <ul>
+                <li><strong>Sulfonamides:</strong> Inhibit Dihydropteroate synthetase .</li>
+                <li><strong>Trimethoprim:</strong> Inhibits Dihydrofolate reductase .</li>
+            </ul>
+        `
+    },
+    {
+        id: 'viral_fungal',
+        title: 'Antiviral & Antifungal',
+        content: `
+            <h3>Antiviral Drugs</h3>
+            <ul>
+                <li><strong>Herpes:</strong> Acyclovir .</li>
+                <li><strong>HIV:</strong> Zidovudine (Reverse Transcriptase Inhibitor), Ritonavir (Protease Inhibitor) .</li>
+                <li><strong>MOA:</strong> Most are antimetabolites requiring activation (phosphorylation) .</li>
+            </ul>
+            <h3>Antifungal Drugs</h3>
+            <ul>
+                <li><strong>Polyenes (Amphotericin B, Nystatin):</strong> Bind ergosterol, form pores in membrane .</li>
+                <li><strong>Azoles (Ketoconazole):</strong> Inhibit 14-alpha-demethylase (ergosterol synthesis) .</li>
+                <li><strong>Allylamines (Terbinafine):</strong> Inhibit squalene epoxidase .</li>
+            </ul>
+        `
+    }
+];
+
+const quizQuestions = [
+    // Pain & Management
+    { q: "Which type of pain is associated with sympathetic hyperactivity (tachycardia, dilated pupils)?", options: ["Chronic Pain", "Acute Pain", "Psychogenic Pain", "Neuropathic Pain"], correct: 1, cite: "source: 26" },
+    { q: "What is the timeframe typically used to define Chronic Pain?", options: ["Less than 2 weeks", "Less than 6 weeks", "More than 3 months", "More than 1 year"], correct: 2, cite: "source: 49" },
+    { q: "According to the WHO Analgesic Ladder, what is the first step for pain management?", options: ["Strong Opioids", "Weak Opioids", "Non-opioids ± Adjuvants", "Surgery"], correct: 2, cite: "source: 63" },
+    { q: "What is the primary mechanism of action of NSAIDs?", options: ["Stimulation of Opioid receptors", "Inhibition of Cyclooxygenase (COX)", "Blockade of Sodium channels", "Inhibition of Serotonin reuptake"], correct: 1, cite: "source: 118" },
+    { q: "Which drug is an irreversible, non-selective COX inhibitor used for antiplatelet effects?", options: ["Ibuprofen", "Celecoxib", "Diclofenac", "Aspirin"], correct: 3, cite: "source: 138" },
+    { q: "Which symptom is often the first sign of Aspirin toxicity (Salicylism)?", options: ["Liver failure", "Tinnitus (ringing in ears)", "Constipation", "Bradycardia"], correct: 1, cite: "source: 144" },
+    { q: "Reye syndrome is a risk when giving Aspirin to children with:", options: ["Bacterial infections", "Viral infections", "Bone fractures", "Asthma"], correct: 1, cite: "source: 146" }, // Actually viral usually, text says "encephalopathy" associated with it, standard knowledge implies viral context but text citation 146 lists it.
+    { q: "Which NSAID is a selective COX-2 inhibitor?", options: ["Aspirin", "Naproxen", "Indomethacin", "Celecoxib"], correct: 3, cite: "source: 167" },
+    { q: "What is the specific antidote for Paracetamol hepatotoxicity?", options: ["N-acetylcysteine", "Naloxone", "Flumazenil", "Atropine"], correct: 0, cite: "source: 183" },
+    { q: "Paracetamol differs from NSAIDs because it lacks significant:", options: ["Analgesic effects", "Antipyretic effects", "Peripheral anti-inflammatory effects", "CNS effects"], correct: 2, cite: "source: 176" },
+    { q: "Which drug class is considered an adjuvant in pain management?", options: ["Antidepressants", "Beta-blockers", "Diuretics", "Statins"], correct: 0, cite: "source: 77" },
+    { q: "Pain arising from nerve damage is termed:", options: ["Nociceptive", "Psychogenic", "Neuropathic", "Somatic"], correct: 2, cite: "source: 54" },
+    
+    // Infectious Diseases
+    { q: "Gram-positive bacteria are characterized by:", options: ["Outer lipopolysaccharide layer", "Thin peptidoglycan layer", "Thick peptidoglycan layer", "Pink staining"], correct: 2, cite: "source: 212" },
+    { q: "Bacteriostatic agents work by:", options: ["Directly killing bacteria", "Inhibiting bacterial growth", "Digesting the cell wall", "Disrupting the cell membrane"], correct: 1, cite: "source: 227" },
+    { q: "Penicillins act by inhibiting:", options: ["Protein synthesis", "DNA replication", "Cell-wall synthesis", "Folic acid synthesis"], correct: 2, cite: "source: 239" },
+    { q: "Which enzyme is responsible for breaking the lactam ring in Penicillins, causing resistance?", options: ["Transpeptidase", "Beta-lactamase", "DNA Gyrase", "Topoisomerase"], correct: 1, cite: "source: 241" },
+    { q: "Clavulanic acid is used in combination with antibiotics to:", options: ["Inhibit beta-lactamase", "Increase renal excretion", "Reduce gastric irritation", "Enhance protein synthesis"], correct: 0, cite: "source: 243" },
+    { q: "Which antibiotic class acts on the 30S ribosomal subunit?", options: ["Macrolides", "Chloramphenicol", "Aminoglycosides", "Penicillins"], correct: 2, cite: "source: 246" },
+    { q: "Quinolones (e.g., Ciprofloxacin) mechanism of action involves:", options: ["Inhibiting Cell wall synthesis", "Inhibiting DNA Gyrase", "Inhibiting Folic acid", "Inhibiting Ribosomes"], correct: 1, cite: "source: 252" },
+    { q: "Which drug inhibits bacterial Folic acid synthesis?", options: ["Sulfonamides", "Penicillin", "Vancomycin", "Rifampin"], correct: 0, cite: "source: 255" },
+    { q: "Rifampin exerts its antimicrobial effect by inhibiting:", options: ["DNA-dependent RNA polymerase", "Topoisomerase IV", "Peptidyltransferase", "Cell wall cross-linking"], correct: 0, cite: "source: 233" },
+    { q: "Which antifungal binds to ergosterol to form artificial pores?", options: ["Ketoconazole", "Terbinafine", "Amphotericin B", "Fluconazole"], correct: 2, cite: "source: 320" },
+    { q: "Azole antifungals (e.g., Ketoconazole) work by inhibiting:", options: ["Squalene epoxidase", "14-alpha-demethylase", "Thymidine kinase", "Reverse Transcriptase"], correct: 1, cite: "source: 321" },
+    { q: "Zidovudine is used in the treatment of:", options: ["Herpes", "Tuberculosis", "HIV", "Fungal infections"], correct: 2, cite: "source: 314" },
+    { q: "Which is a characteristic of viruses?", options: ["Have a rigid cell wall", "Are prokaryotic", "Lack metabolic machinery", "Contain both DNA and RNA simultaneously"], correct: 2, cite: "source: 304" },
+    { q: "Vancomycin is an inhibitor of:", options: ["Protein synthesis", "Cell-wall synthesis", "Nucleic acid synthesis", "Folic acid synthesis"], correct: 1, cite: "source: 238" },
+    { q: "Tetracyclines bind to which ribosomal subunit?", options: ["30S", "50S", "70S", "80S"], correct: 0, cite: "source: 246" },
+    { q: "Macrolides bind to which ribosomal subunit?", options: ["30S", "50S", "DNA", "Cell Wall"], correct: 1, cite: "source: 246" },
+    { q: "Terbinafine inhibits fungal growth by blocking:", options: ["Squalene epoxidase", "Beta-lactamase", "DNA polymerase", "Peptidoglycan"], correct: 0, cite: "source: 322" },
+    { q: "Acyclovir is primarily used to treat:", options: ["HIV", "Herpes virus", "Influenza", "Hepatitis"], correct: 1, cite: "source: 312" },
+    { q: "In the WHO ladder, Codeine is classified as a:", options: ["Non-opioid", "Weak opioid", "Strong opioid", "Adjuvant"], correct: 1, cite: "source: 63" },
+    { q: "Which NSAID is preferred in patients with high risk of GI bleeding but low cardiac risk?", options: ["Aspirin", "Indomethacin", "Celecoxib", "Ketorolac"], correct: 2, cite: "source: 169" }, // Context: Celecoxib has less GI side effects
+    { q: "Anticonvulsants are used in pain management primarily for:", options: ["Inflammatory pain", "Neuropathic pain", "Bone pain", "Muscle cramps"], correct: 1, cite: "source: 56" }, // Context: Examples like sciatica/diabetic neuropathy
+    { q: "Which bacteria appear Pink/Red after Gram staining?", options: ["Gram Positive", "Gram Negative", "Mycobacteria", "Fungi"], correct: 1, cite: "source: 219" },
+    { q: "Ritonavir is classified as a:", options: ["Reverse Transcriptase Inhibitor", "Protease Inhibitor", "Integrase Inhibitor", "Fusion Inhibitor"], correct: 1, cite: "source: 315" },
+    { q: "The mechanism of Chloramphenicol involves inhibition of:", options: ["Peptidyltransferase", "Translocation", "Amino-acid incorporation", "Initiation complex"], correct: 0, cite: "source: 246" },
+    { q: "Stevens-Johnson syndrome is a specific toxicity associated with which NSAID?", options: ["Ibuprofen", "Sulindac", "Diclofenac", "Aspirin"], correct: 1, cite: "source: 161" },
+    { q: "What is the main target of Beta-lactam antibiotics?", options: ["Ribosomes", "Penicillin-binding proteins (PBPs)", "DNA Gyrase", "Folic acid"], correct: 1, cite: "source: 239" },
+    { q: "Which drug combination is used to delay resistance in TB?", options: ["Single antibiotic therapy", "Combination therapy", "Intermittent therapy", "Low dose therapy"], correct: 1, cite: "source: 296" },
+    { q: "Antimetabolite antiviral drugs usually require activation by:", options: ["Hydrolysis", "Phosphorylation", "Oxidation", "Reduction"], correct: 1, cite: "source: 308" }
+];
+
+const flashcards = [
+    { front: "Nociceptors", back: "Pain-specific receptors activated in the periphery.", cite: "source: 35" },
+    { front: "Acute Pain Duration", back: "Less than 6 weeks.", cite: "source: 27" },
+    { front: "Chronic Pain Duration", back: "More than 3 months (or >6 weeks).", cite: "source: 49" },
+    { front: "Step 1 WHO Ladder", back: "Non-opioids (e.g., Paracetamol, NSAIDs) ± adjuvants.", cite: "source: 63" },
+    { front: "Step 3 WHO Ladder", back: "Strong opioids (e.g., Morphine) ± adjuvants.", cite: "source: 63" },
+    { front: "MOA of NSAIDs", back: "Inhibition of Cyclooxygenase (COX) enzyme leading to reduced Prostaglandins.", cite: "source: 118" },
+    { front: "Aspirin MOA", back: "Irreversible non-selective COX inhibitor.", cite: "source: 138" },
+    { front: "Salicylism", back: "Aspirin toxicity. Signs: Tinnitus, vertigo, hearing loss.", cite: "source: 144" },
+    { front: "Reye Syndrome", back: "Encephalopathy in children associated with Aspirin use.", cite: "source: 146" },
+    { front: "Celecoxib", back: "Selective COX-2 Inhibitor. Less GI effects, caution in cardiac patients.", cite: "source: 167" },
+    { front: "Paracetamol MOA", back: "Inhibits brain COX (Central). No peripheral anti-inflammatory effect.", cite: "source: 176" },
+    { front: "Paracetamol Antidote", back: "N-acetylcysteine.", cite: "source: 183" },
+    { front: "Adjuvants for Pain", back: "Antidepressants, Anticonvulsants (for neuropathic pain).", cite: "source: 77, 78" },
+    { front: "Neuropathic Pain", back: "Pain from nerve damage (e.g., Diabetic neuropathy).", cite: "source: 54" },
+    { front: "Gram Positive Stain", back: "Retains crystal violet. Appears Blue/Purple.", cite: "source: 218" },
+    { front: "Gram Negative Stain", back: "Retains safranin. Appears Pink/Red.", cite: "source: 219" },
+    { front: "Bacteriostatic", back: "Inhibits bacterial growth; host immune system kills.", cite: "source: 227" },
+    { front: "Bactericidal", back: "Directly kills bacteria.", cite: "source: 228" },
+    { front: "Beta-Lactams Examples", back: "Penicillins, Cephalosporins, Imipenem, Meropenem.", cite: "source: 238" },
+    { front: "Beta-Lactam MOA", back: "Inhibit cell-wall synthesis by binding to PBPs.", cite: "source: 239" },
+    { front: "Beta-Lactamase", back: "Bacterial enzyme that breaks the lactam ring causing resistance.", cite: "source: 241" },
+    { front: "Vancomycin Target", back: "Cell-wall synthesis inhibitor.", cite: "source: 238" },
+    { front: "Aminoglycosides Target", back: "30S Ribosomal subunit (Protein synthesis).", cite: "source: 246" },
+    { front: "Macrolides Target", back: "50S Ribosomal subunit (Protein synthesis).", cite: "source: 246" },
+    { front: "Quinolones MOA", back: "Inhibit DNA Gyrase (Topoisomerase II) and IV.", cite: "source: 252" },
+    { front: "Sulfonamides MOA", back: "Inhibit Dihydropteroate synthetase (Folic acid pathway).", cite: "source: 255" },
+    { front: "Rifampin MOA", back: "Inhibits DNA-dependent RNA polymerase.", cite: "source: 233" },
+    { front: "Acyclovir Indication", back: "Herpes virus infections.", cite: "source: 312" },
+    { front: "Zidovudine Class", back: "Reverse Transcriptase Inhibitor (HIV).", cite: "source: 314" },
+    { front: "Amphotericin B MOA", back: "Binds ergosterol, forms pores in fungal membrane.", cite: "source: 320" },
+    { front: "Azoles (Ketoconazole) MOA", back: "Inhibit 14-alpha-demethylase (Ergosterol synthesis).", cite: "source: 321" },
+    { front: "Terbinafine MOA", back: "Inhibits squalene epoxidase.", cite: "source: 322" },
+    { front: "Transduction", back: "Activation of nociceptors in the periphery.", cite: "source: 35" },
+    { front: "Opioids MOA", back: "Mu receptor agonists. Inhibit excitatory neurotransmitter release.", cite: "source: 96" },
+    { front: "Tetracyclines MOA", back: "Block attachment of aminoacyl tRNA to acceptor site (30S).", cite: "source: 246" },
+    { front: "Trimethoprim MOA", back: "Inhibits Dihydrofolate reductase.", cite: "source: 255" },
+    { front: "Mycoses", back: "Infectious diseases caused by fungi.", cite: "source: 323" },
+    { front: "Viruses vs Bacteria", back: "Viruses lack cell wall/membrane and metabolic machinery.", cite: "source: 304" },
+    { front: "Multimodal Analgesia", back: "Using combination of drugs with different modes of action.", cite: "source: 79" },
+    { front: "Sulindac Toxicity", back: "Stevens-Johnson syndrome.", cite: "source: 161" }
+];
+
+/* -------------------------------------------------------------------------- */
+/* LOGIC & UI                                  */
+/* -------------------------------------------------------------------------- */
+
+// State
+let currentQuiz = [];
+let currentQuestionIndex = 0;
+let quizScore = 0;
+let quizTimer;
+let currentCardIndex = 0;
+let soundEnabled = true;
+let userStats = JSON.parse(localStorage.getItem('pharmaStats')) || {
+    totalPoints: 0,
+    cardsMastered: 0,
+    topicsRead: []
+};
+
+// Initialization
+window.onload = () => {
+    renderTopics();
+    updateStats();
+    renderCard();
+    
+    // Sound Toggle
+    document.getElementById('soundToggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundToggle').innerText = soundEnabled ? "🔊" : "🔇";
+    });
+};
+
+function updateStats() {
+    document.getElementById('total-score-display').innerText = userStats.totalPoints;
+    document.getElementById('cards-mastered-display').innerText = userStats.cardsMastered;
+    const percentage = Math.round((userStats.topicsRead.length / topics.length) * 100);
+    document.getElementById('topics-read-display').innerText = percentage + "%";
+    localStorage.setItem('pharmaStats', JSON.stringify(userStats));
+}
+
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active'); // Note: this relies on click event context
+}
+
+/* ------------------------- STUDY HUB ------------------------- */
+function renderTopics() {
+    const list = document.getElementById('topicList');
+    list.innerHTML = topics.map(t => 
+        `<div class="topic-item" onclick="loadTopic('${t.id}', this)">${t.title}</div>`
+    ).join('');
+}
+
+function loadTopic(id, el) {
+    const topic = topics.find(t => t.id === id);
+    document.getElementById('contentDisplay').innerHTML = `
+        <h2 style="color: var(--primary); margin-bottom:20px;">${topic.title}</h2>
+        ${topic.content}
+    `;
+    
+    // Visual Feedback
+    document.querySelectorAll('.topic-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+
+    // Mark Read
+    if(!userStats.topicsRead.includes(id)) {
+        userStats.topicsRead.push(id);
+        updateStats();
+    }
+}
+
+/* --------------------------- QUIZ --------------------------- */
+function startQuiz() {
+    const count = parseInt(document.getElementById('q-count').value);
+    // Shuffle and slice
+    currentQuiz = [...quizQuestions].sort(() => 0.5 - Math.random()).slice(0, count);
+    currentQuestionIndex = 0;
+    quizScore = 0;
+    
+    document.getElementById('quiz-setup').style.display = 'none';
+    document.getElementById('quiz-active').style.display = 'block';
+    document.getElementById('quiz-results').style.display = 'none';
+    
+    loadQuestion();
+}
+
+function loadQuestion() {
+    clearInterval(quizTimer);
+    const q = currentQuiz[currentQuestionIndex];
+    
+    document.getElementById('q-progress').innerText = `Question ${currentQuestionIndex + 1}/${currentQuiz.length}`;
+    document.getElementById('current-score').innerText = quizScore;
+    document.getElementById('question-text').innerText = q.q;
+    
+    const opts = document.getElementById('options-container');
+    opts.innerHTML = q.options.map((opt, i) => 
+        `<button class="option-btn" onclick="checkAnswer(${i}, this)">${opt}</button>`
+    ).join('');
+    
+    document.getElementById('next-btn').style.display = 'none';
+    startTimer();
+}
+
+function startTimer() {
+    const bar = document.getElementById('timer-fill');
+    bar.style.width = '100%';
+    bar.style.backgroundColor = 'var(--secondary)';
+    
+    let time = 30; // 30 seconds per question
+    quizTimer = setInterval(() => {
+        time--;
+        const pct = (time / 30) * 100;
+        bar.style.width = pct + '%';
+        
+        if(time < 10) bar.style.backgroundColor = 'var(--danger)';
+        
+        if(time <= 0) {
+            clearInterval(quizTimer);
+            handleTimeout();
+        }
+    }, 1000);
+}
+
+function checkAnswer(selectedIndex, btn) {
+    clearInterval(quizTimer);
+    const q = currentQuiz[currentQuestionIndex];
+    const buttons = document.querySelectorAll('.option-btn');
+    
+    buttons.forEach(b => b.disabled = true);
+    
+    if(selectedIndex === q.correct) {
+        btn.classList.add('correct');
+        playSound('correct');
+        quizScore += 10;
+    } else {
+        btn.classList.add('incorrect');
+        buttons[q.correct].classList.add('correct');
+        playSound('wrong');
+    }
+    
+    // Show citation
+    const citationDiv = document.createElement('div');
+    citationDiv.innerHTML = `<p style="margin-top:10px; color:var(--text-muted); font-size:0.9em;">Reference: [${q.cite}]</p>`;
+    document.getElementById('question-text').appendChild(citationDiv);
+
+    document.getElementById('current-score').innerText = quizScore;
+    document.getElementById('next-btn').style.display = 'inline-block';
+}
+
+function handleTimeout() {
+    const q = currentQuiz[currentQuestionIndex];
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(b => b.disabled = true);
+    buttons[q.correct].classList.add('correct'); // Show correct answer
+    playSound('wrong');
+    document.getElementById('next-btn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+    currentQuestionIndex++;
+    if(currentQuestionIndex < currentQuiz.length) {
+        loadQuestion();
+    } else {
+        endQuiz();
+    }
+}
+
+function endQuiz() {
+    document.getElementById('quiz-active').style.display = 'none';
+    document.getElementById('quiz-results').style.display = 'block';
+    
+    const maxScore = currentQuiz.length * 10;
+    const pct = Math.round((quizScore / maxScore) * 100);
+    
+    document.getElementById('final-score').innerText = `${pct}%`;
+    
+    let feedback = "";
+    if(pct === 100) { feedback = "Perfect Score! Outstanding!"; fireConfetti(); playSound('win'); }
+    else if(pct >= 80) { feedback = "Excellent work! You know your Pharma!"; playSound('win'); }
+    else if(pct >= 50) { feedback = "Good effort. Review the Hub for tricky topics."; }
+    else { feedback = "Keep studying. Check the Flashcards!"; }
+    
+    document.getElementById('score-feedback').innerText = feedback;
+    
+    userStats.totalPoints += quizScore;
+    
+    // Update Log
+    const log = document.getElementById('activity-log');
+    const entry = document.createElement('li');
+    entry.innerText = `Quiz: ${pct}% on ${new Date().toLocaleTimeString()}`;
+    log.prepend(entry);
+    if(log.children.length > 5) log.lastChild.remove();
+    
+    updateStats();
+}
+
+/* ----------------------- FLASHCARDS ----------------------- */
+function renderCard() {
+    const card = flashcards[currentCardIndex];
+    document.getElementById('card-front-text').innerText = card.front;
+    document.getElementById('card-back-text').innerText = card.back;
+    document.getElementById('card-citation').innerText = `[${card.cite}]`;
+    document.getElementById('card-counter').innerText = `Card ${currentCardIndex + 1} of ${flashcards.length}`;
+    
+    const cardEl = document.getElementById('active-card');
+    cardEl.classList.remove('flipped');
+}
+
+function flipCard() {
+    document.getElementById('active-card').classList.toggle('flipped');
+    playSound('flip');
+}
+
+function nextCard() {
+    if(currentCardIndex < flashcards.length - 1) {
+        currentCardIndex++;
+        renderCard();
+    }
+}
+
+function prevCard() {
+    if(currentCardIndex > 0) {
+        currentCardIndex--;
+        renderCard();
+    }
+}
+
+function markMastered() {
+    userStats.cardsMastered++;
+    updateStats();
+    playSound('correct');
+    nextCard();
+}
+
+/* ------------------------- AUDIO ------------------------- */
+// Using AudioContext for generated beeps (lightweight, offline-friendly)
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSound(type) {
+    if(!soundEnabled) return;
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    const now = audioCtx.currentTime;
+    
+    if(type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+    } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.linearRampToValueAtTime(100, now + 0.2);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+    } else if (type === 'flip') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(400, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.linearRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+    } else if (type === 'win') {
+        // Simple arpeggio
+        [440, 554, 659, 880].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.value = freq;
+            g.gain.value = 0.1;
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.1 + (i*0.1));
+            o.start(now + (i*0.1));
+            o.stop(now + (i*0.1) + 0.3);
+        });
+    }
+}
+
+/* ----------------------- CONFETTI ----------------------- */
+// Simple confetti implementation
+function fireConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const particles = [];
+    for(let i=0; i<100; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            color: `hsl(${Math.random() * 360}, 70%, 50%)`,
+            size: Math.random() * 10 + 5,
+            speed: Math.random() * 5 + 2
+        });
+    }
+    
+    function draw() {
+        ctx.clearRect(0,0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach(p => {
+            p.y += p.speed;
+            if(p.y < canvas.height) active = true;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+            ctx.fill();
+        });
+        
+        if(active) requestAnimationFrame(draw);
+        else ctx.clearRect(0,0, canvas.width, canvas.height);
+    }
+    draw();
+}
+
+</script>
+</body>
+</html>
